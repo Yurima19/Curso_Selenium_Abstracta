@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Tienda de productos" verbose="1">
+    <test name="Casos de prueba">
+        <classes>
+            <class name="Scripts.BusquedaCategoriaTest"/>
+            <class name="Scripts.RegisroUsuarioTest"/>
+            <class name="Scripts.AddToCarTest"/>
+            <class name="Scripts.RealizarPedidoTest"/>
+            <class name="Scripts.EnviarMensajeContacto"/>
+            <class name="Scripts.LoginTest"/>
+
+
+        </classes>
+    </test>
+</suite>
