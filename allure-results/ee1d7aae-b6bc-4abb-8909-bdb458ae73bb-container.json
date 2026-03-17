@@ -1,1 +1,0 @@
-{"uuid":"ee1d7aae-b6bc-4abb-8909-bdb458ae73bb","name":"Scripts.AddToCarTest.setUp","children":["bb141843-8e40-4ff2-8224-07d9c0183b12"],"description":"","befores":[{"name":"setUp","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1773233130954,"stop":1773233218180}],"afters":[],"start":1773233130953,"stop":1773233218180}
