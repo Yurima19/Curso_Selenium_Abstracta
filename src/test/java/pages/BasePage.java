@@ -20,6 +20,7 @@ public class BasePage {
     }
 
     protected WebElement find(By locator) {
+
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
     protected void  click(By locator) {

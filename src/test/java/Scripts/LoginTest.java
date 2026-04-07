@@ -2,6 +2,7 @@ package Scripts;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -28,7 +29,7 @@ public class LoginTest {
         HomePage homePage = new HomePage(driver);
         homePage.clickLogin();
         LoginPage loginPage = new LoginPage(driver);
-        loginPage.loginSistema("yurima2", "yurima2");
+        loginPage.loginSistema("yurima6", "yurima6");
         String logueado = homePage.obtenerUserLogueado();
         Assert.assertTrue(logueado.contains("Welcome"));
         System.out.println(logueado);

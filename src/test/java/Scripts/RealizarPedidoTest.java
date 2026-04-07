@@ -39,6 +39,13 @@ public class RealizarPedidoTest {
         PedidoPage pedidoPage = new PedidoPage(driver);
         pedidoPage.realizarPedido("Maria", "España", "Barcelona", "123456789", "Abril", "2026");
         Assert.assertTrue(pedidoPage.isAlertPresent());
+        String texto = pedidoPage.compraTexto();
+        System.out.println("Texto de compra:\n" + texto);
+
+        Assert.assertTrue(texto.contains("Thank you for your purchase!"));
+        Assert.assertTrue(texto.contains("Card Number: 123456789"));
+        Assert.assertTrue(texto.contains("Name: Maria"));
+
 
     }
 

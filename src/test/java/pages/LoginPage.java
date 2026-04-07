@@ -3,6 +3,8 @@ package pages;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 public class LoginPage extends BasePage
@@ -12,15 +14,19 @@ public class LoginPage extends BasePage
         super(driver);
         PageFactory.initElements(driver, this);
     }
-        By usuario = By.id("loginusername");
-        By pass = By.id("loginpassword");
-        By acceder = By.xpath("//button[@onclick='logIn()']" );
+        @FindBy(id="loginusername")
+        private WebElement usuario;
+        @FindBy(id ="loginpassword" )
+            private WebElement pass;
+        @FindBy(xpath = "//button[@onclick='logIn()']" )
+                private WebElement acceso;
+
 
       @Step("Logueandome en el sistema")
         public void loginSistema(String user, String password){
-        find(usuario).sendKeys(user);
-        find(pass).sendKeys(password);
-        find(acceder).click();
+        usuario.sendKeys(user);
+        pass.sendKeys(password);
+        acceso.click();
          }
 
 }

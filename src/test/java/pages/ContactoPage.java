@@ -2,6 +2,8 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 public class ContactoPage extends BasePage {
@@ -11,16 +13,21 @@ public class ContactoPage extends BasePage {
         PageFactory.initElements(driver, this);
 
     }
-    By mail = By.id("recipient-email");
-    By contact = By.id("recipient-name");
-    By mensaje = By.id("message-text");
-    By enviarMensajeBtn = By.xpath("//button[@onclick='send()']");
+    @FindBy(id ="recipient-email" )
+            private WebElement mail;
+    @FindBy(id="recipient-name")
+            private WebElement contact;
+    @FindBy(id = "message-text")
+            private WebElement mensaje;
+    @FindBy(xpath = "//button[@onclick='send()']")
+            private WebElement enviarMensajeBtn;
+
 
     public void  nuevoMensaje(String correo, String contacto, String texto) {
-        find(mail).sendKeys(correo);
-        find(contact).sendKeys(contacto);
-        find(mensaje).sendKeys(texto);
-        find(enviarMensajeBtn).click();
+        mail.sendKeys(correo);
+        contact.sendKeys(contacto);
+        mensaje.sendKeys(texto);
+        enviarMensajeBtn.click();
 
     }
 

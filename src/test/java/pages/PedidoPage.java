@@ -3,6 +3,8 @@ package pages;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 public class PedidoPage extends BasePage {
@@ -12,36 +14,43 @@ public class PedidoPage extends BasePage {
         PageFactory.initElements(driver, this);
 
     }
-
-    By name = By.id("name");
-    By country = By.id("country");
-    By city = By.id("city");
-    By card = By.id("card");
-    By month = By.id("month");
-    By year = By.id("year");
-    By compra = By.xpath("//button[@onclick='purchaseOrder()']");
+    @FindBy(id="name")
+    private WebElement name;
+   @FindBy(id = "country")
+   private WebElement country;
+    @FindBy(id="city")
+    private WebElement city;
+    @FindBy(id="card")
+    private WebElement card;
+    @FindBy(id="month")
+    private WebElement month;
+    @FindBy(id="year")
+    private WebElement year;
+    @FindBy(xpath = "//button[@onclick='purchaseOrder()']")
+    private WebElement compra;
 
   @Step("Completando datos del pedido")
     public void realizarPedido(String nombre, String pais, String ciudad, String tarjeta, String mes, String anno) {
-        find(name).sendKeys(nombre);
-        find(country).sendKeys(pais);
-        find(city).sendKeys(ciudad);
-        find(card).sendKeys(tarjeta);
-        find(month).sendKeys(mes);
-        find(year).sendKeys(anno);
-        find(compra).click();
+        name.sendKeys(nombre);
+       country.sendKeys(pais);
+       city.sendKeys(ciudad);
+       card.sendKeys(tarjeta);
+       month.sendKeys(mes);
+       year.sendKeys(anno);
+       compra.click();
 
 
     }
-
-    By alertaCompra = By.cssSelector("div.sweet-alert.showSweetAlert.visible");
-
+     @FindBy(css = "div.sweet-alert.showSweetAlert.visible")
+     private WebElement alertaCompra;
   @Step("Verifico que que muestre la alerta de compra")
     public boolean isAlertPresent(){
-       return find(alertaCompra).isDisplayed();
+       return alertaCompra.isDisplayed();
 
     }
-
+public String compraTexto(){
+    return alertaCompra.getText();
+}
     }
 
 

@@ -6,8 +6,10 @@ public class DataTest {
     @DataProvider(name= "usuarios")
     public static Object[][] getDataTest() {
         return new Object[][]{
-                {"yurima1", "yurima1"},
-                {"yurima3", "yurima3"},
+                {"yurima1", "yurima1","This user already exist."},
+                {"abc", "","Please fill out Username and Password."},
+                {"","123**","Please fill out Username and Password."},
+                {"Juan_Tester12","Juan123**++","Sign up successful."}
 
         };
 

@@ -5,6 +5,11 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+import java.util.List;
 
 public class HomePage extends BasePage{
 
@@ -24,9 +29,11 @@ public class HomePage extends BasePage{
 
     }
 
-    By phonesCategory = By.xpath("//a[@onclick=\"byCat('phone')\"]");
+    @FindBy(xpath = "//a[@onclick=\"byCat('phone')\"]")
+            private WebElement phonesCategory;
     public void clickPhones(){
-      click(phonesCategory);
+
+        phonesCategory.click();
     }
 
     @FindBy(id ="cartur")
@@ -34,35 +41,60 @@ public class HomePage extends BasePage{
 
     public void clickCarro(){
 
-        click(carro);
+        carro.click();
     }
-    By monitorsCategory = By.xpath(("//a[@onclick=\"byCat('monitor')\"]"));
+    @FindBy(xpath ="//a[@onclick=\"byCat('monitor')\"]" )
+            private WebElement monitorsCategory;
     public void clickMonitor(){
-        click(monitorsCategory);
+      monitorsCategory.click();
 
     }
-
-    By portatilesCategoria =By.xpath(("//a[@onclick=\"byCat('notebook')\"]"));
+     @FindBy(xpath ="//a[@onclick=\"byCat('notebook')\"]" )
+             private WebElement portatilesCategoria;
     public void clickPortatilesCategoria(){
-        click(portatilesCategoria);
+        portatilesCategoria.click();
 
     }
-
-    By contactoLink = By.cssSelector("a[data-target='#exampleModal']");
+    @FindBy(css = "a[data-target='#exampleModal']")
+            private WebElement contactoLink;
 
     public void clickContacto(){
     click(contactoLink);
 
     }
-    By loginLink = By.id("login2");
+    @FindBy(id="login2")
+            private WebElement loginLink;
 
     public void clickLogin(){
        click(loginLink);
     }
 
-    By userLogueado = By.id("nameofuser");
+    @FindBy(id="nameofuser")
+            private WebElement userLogueado;
+
     public String obtenerUserLogueado(){
-       return getText(userLogueado);
+        wait.until(ExpectedConditions.visibilityOf(userLogueado)).isDisplayed();
+        return userLogueado.getText();
     }
-}
+
+    By productos = By.cssSelector("#tbodyid .card-title a");
+    public List<String> obtenerNombresProductos(){
+        wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(productos,0));
+        return driver.findElements(productos)
+                .stream()
+                .map(WebElement::getText)
+                .toList();
+    }
+    public String obtenerPrimerProducto(){
+        return obtenerNombresProductos().get(0);
+    }
+
+    public void esperarCambioProducto(String productoAnterior) {
+        wait.until(ExpectedConditions.not(
+                ExpectedConditions.textToBePresentInElementLocated(productos, productoAnterior)
+        ));
+    }
+    }
+
+
 

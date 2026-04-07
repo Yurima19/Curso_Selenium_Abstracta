@@ -9,6 +9,7 @@ import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import pages.CartPage;
 import pages.HomePage;
 import pages.ProductPage;
 import pages.SearchProductPage;
@@ -37,6 +38,7 @@ public class AddToCarTest {
     public void agregarAlCarroTest() {
         HomePage homePage = new HomePage(driver);
         homePage.clickPhones();
+        CartPage cartPage = new CartPage(driver);
         SearchProductPage searchProduct= new SearchProductPage(driver);
         ProductPage productPage = searchProduct.clickProduct("Samsung galaxy s6");
         Assert.assertEquals(productPage.getproductName(), "Samsung galaxy s6");
@@ -48,6 +50,13 @@ public class AddToCarTest {
         System.out.println(messageAlerta);
         Assert.assertEquals(messageAlerta, "Product added");
         alert.accept();
+        homePage.clickCarro();
+        boolean existe =cartPage.productoEnCarro("Samsung galaxy s6");
+        System.out.println("Producto en carro + existe:"+ existe);
+        Assert.assertTrue(existe);
+
+
+
     }
     @AfterMethod
     public void tearDown() {
