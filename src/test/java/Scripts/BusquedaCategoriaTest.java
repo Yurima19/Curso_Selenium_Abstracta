@@ -23,9 +23,9 @@ public class BusquedaCategoriaTest {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
 
-    //Mostrar productos por categoria Monitor
+
     @Test
-    public void busquedaCelularTest() {
+    public void busquedaCategoriaTest() {
         HomePage home = new HomePage(driver);
         home.clickPhones();
         String productoPhone= home.obtenerPrimerProducto();

@@ -9,7 +9,7 @@ public class DataTest {
                 {"yurima1", "yurima1","This user already exist."},
                 {"abc", "","Please fill out Username and Password."},
                 {"","123**","Please fill out Username and Password."},
-                {"Juan_Tester12","Juan123**++","Sign up successful."}
+                {"Juan_Tester123","Juan2026**++","Sign up successful."}
 
         };
 

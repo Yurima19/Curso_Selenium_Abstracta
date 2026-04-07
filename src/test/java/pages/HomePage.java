@@ -25,7 +25,7 @@ public class HomePage extends BasePage{
     private WebElement signin;
 
     public void clickSignin() {
-        click(signin);
+       signin.click();
 
     }
 
@@ -59,14 +59,15 @@ public class HomePage extends BasePage{
             private WebElement contactoLink;
 
     public void clickContacto(){
-    click(contactoLink);
+    contactoLink.click();
 
     }
     @FindBy(id="login2")
             private WebElement loginLink;
 
     public void clickLogin(){
-       click(loginLink);
+
+        loginLink.click();
     }
 
     @FindBy(id="nameofuser")

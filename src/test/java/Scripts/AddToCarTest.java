@@ -55,8 +55,6 @@ public class AddToCarTest {
         System.out.println("Producto en carro + existe:"+ existe);
         Assert.assertTrue(existe);
 
-
-
     }
     @AfterMethod
     public void tearDown() {
